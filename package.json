@@ -8,5 +8,8 @@
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@mercuryworkshop/wisp-js": "^0.5.4"
   }
 }

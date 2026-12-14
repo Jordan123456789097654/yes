@@ -641,13 +641,12 @@ let v = () => {};
   let y;
   (setInterval(g, 1e4),
     addEventListener("focus", g),
-    v("finding unblocked Opium server"),
+    v("connecting to built-in MathLab proxy server"),
     window.wlspServer ||
-      (window.wlspServer = devMode
-        ? (location.protocol.includes("s") ? "wss://" : "ws://") +
-          location.host +
-          "/"
-        : await getWlsp()),
+      (window.wlspServer =
+        (location.protocol.includes("s") ? "wss://" : "ws://") +
+        location.host +
+        "/"),
     v("initializing transport"),
     (transport = new (await import(getAsset("curl/index.mjs"))).default({
       wisp: window.wlspServer,
