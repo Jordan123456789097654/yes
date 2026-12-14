@@ -108,9 +108,7 @@ async function getWlsp() {
   }
   return ((window.WlspIsBackup = n(t.at(-1))), a(t.at(-1)));
 }
-const i = () =>
-  window.assetsBase ||
-  "https://cdn.jsdelivr.net/gh/lightspeedsystems-inc/storage@main/";
+const i = () => window.assetsBase || `${location.origin}/stuff/`;
 ((window.getAsset = (e) =>
   devMode
     ? `${location.origin}/stuff/${e}`
@@ -553,38 +551,10 @@ function cloakOff() {
   }));
 let v = () => {};
 (async () => {
-  if (
-    (document.body ||
-      (await new Promise((e) =>
-        document.addEventListener("DOMContentLoaded", e, { once: !0 }),
-      )),
-    location.pathname.includes("/npm"))
-  )
-    return (
-      alert(
-        "you are on a legacy link! don't worry, we will redirect you to a more updated link\njoin our DlSCORD for more (shorter) unblocked links!",
-      ),
-      (window.onbeforeunload = null),
-      void (window.location.href =
-        "https://cdn.jsdelivr.net/gh/opiumbest/svg@main/icon.svg")
+  if (!document.body) {
+    await new Promise((e) =>
+      document.addEventListener("DOMContentLoaded", e, { once: !0 }),
     );
-  if (location.pathname.startsWith("/gh/")) {
-    const e = location.pathname.match(
-      /^\/gh\/([^\/]+)\/([^\/@]+)(?:@([^\/]+))?(\/.*)?$/,
-    );
-    if (e) {
-      const [, t, o, r, n = ""] = e;
-      if (!r || "latest" === r)
-        return (
-          alert(
-            "you are on a legacy link! don't worry, we will redirect you to a more updated link\njoin our DlSCORD for more (shorter) unblocked links!",
-          ),
-          (window.onbeforeunload = null),
-          void window.location.replace(
-            `https://cdn.jsdelivr.net/gh/${t}/${o}@main${n}`,
-          )
-        );
-    }
   }
   if (window.self === window.top && cloakMode() && (await runCloakGate()))
     return;

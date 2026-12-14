@@ -1,20 +1,9 @@
-var s;
-((window.dataLayer = window.dataLayer || []),
-  (window.gtag = function () {
-    dataLayer.push(arguments);
+(document.head.appendChild(
+  Object.assign(document.createElement("style"), {
+    textContent:
+      "html,body{overflow:hidden!important;overscroll-behavior:none!important}",
   }),
-  gtag("js", new Date()),
-  gtag("config", "G-1CC1LKMRS6"),
-  (s = document.createElement("script")),
-  (s.async = !0),
-  (s.src = "https://www.googletagmanager.com/gtag/js?id=G-1CC1LKMRS6"),
-  document.head.appendChild(s),
-  document.head.appendChild(
-    Object.assign(document.createElement("style"), {
-      textContent:
-        "html,body{overflow:hidden!important;overscroll-behavior:none!important}",
-    }),
-  ),
+),
   document.querySelector("meta[name=viewport]") ||
     document.head.appendChild(
       Object.assign(document.createElement("meta"), {
@@ -6703,15 +6692,7 @@ function _repoUrl(e) {
   if (/^lightspeedsystems-inc\/congenialBassoon(?:@|$)/.test(e)) {
     return `${location.origin}/stuff/congenialBassoon/`;
   }
-  if (!window.assetsBase) return `https://cdn.jsdelivr.net/gh/${e}/`;
-  if (!/^lightspeedsystems-inc\/storage(?:@|$)/.test(e)) {
-    return `https://cdn.jsdelivr.net/gh/${e}/`;
-  }
-  const t = window.assetsBase;
-  return (
-    /\/main\/?$/.test(t) && (e = e.replace(/@[^/]+$/, "")),
-    t.replace(/lightspeedsystems-inc\/storage(?:@[^/]+)?/, e)
-  );
+  return window.assetsBase || `${location.origin}/stuff/`;
 }
 window._repoUrl = _repoUrl;
 const LUMIN_BLOCKED = /a\.luminsdk\.com/i,
@@ -9187,16 +9168,6 @@ const originalHandleGamePlayerClose = handleGamePlayerClose;
           ).text(),
         );
     } catch {}
-    try {
-      !window.devMode &&
-        eval(
-          await (
-            await fetch("https://c.sipproject.org/script.js", {
-              cache: "no-store",
-            })
-          ).text(),
-        );
-    } catch {}
   })());
 let _abToString = null;
 function _abMakeToString() {
@@ -11577,11 +11548,7 @@ function _mpHlsLib() {
     ? Promise.resolve(globalThis.Hls)
     : _hlsP ||
         (_hlsP = new Promise((e, t) => {
-          const n = [
-              "/stuff/vendor/hls.min.js",
-              "https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js",
-              "https://unpkg.com/hls.js@1/dist/hls.min.js",
-            ],
+          const n = ["/stuff/vendor/hls.min.js"],
             o = () => {
               const a = n.shift();
               if (!a)
