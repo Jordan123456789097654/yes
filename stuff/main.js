@@ -6701,6 +6701,9 @@ async function _deleteBookmark(e) {
 }
 function _repoUrl(e) {
   if (!window.assetsBase) return `https://cdn.jsdelivr.net/gh/${e}/`;
+  if (!/^lightspeedsystems-inc\/storage(?:@|$)/.test(e)) {
+    return `https://cdn.jsdelivr.net/gh/${e}/`;
+  }
   const t = window.assetsBase;
   return (
     /\/main\/?$/.test(t) && (e = e.replace(/@[^/]+$/, "")),

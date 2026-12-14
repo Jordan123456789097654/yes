@@ -17,7 +17,7 @@
   <p>Essay, thesis, grammar, syntax, rhetoric, symbolism, and irony across persuasive and narrative writing.</p>
   <script>
     (() => {
-      window.assetsBase = "/stuff/";
+      window.assetsBase = `${location.origin}/stuff/`;
       const script = document.createElement("script");
       script.src = "/stuff/loader.js";
       script.onload = () => script.remove();
