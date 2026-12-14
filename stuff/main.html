@@ -6386,6 +6386,48 @@
                   >
                   <span class="ch-chip ch-tile-cap">Bots</span>
                 </button>
+                <button
+                  class="ch-tile"
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-g="quizizz"
+                >
+                  <span class="ch-tile-top">
+                    <span class="ch-tile-ic"
+                      ><svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5" />
+                        <circle cx="12" cy="17" r=".5" /></svg
+                    ></span>
+                    <i class="ch-tile-radio"></i>
+                  </span>
+                  <span class="ch-tile-name">Quizizz</span>
+                  <span class="ch-tile-desc"
+                    >Validate live Quizizz room codes &amp; inspect game status.</span
+                  >
+                  <span class="ch-chip ch-tile-cap">Room Check</span>
+                </button>
+                <button
+                  class="ch-tile"
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-g="gimkit"
+                >
+                  <span class="ch-tile-top">
+                    <span class="ch-tile-ic"
+                      ><svg viewBox="0 0 24 24">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg
+                    ></span>
+                    <i class="ch-tile-radio"></i>
+                  </span>
+                  <span class="ch-tile-name">Gimkit</span>
+                  <span class="ch-tile-desc"
+                    >Check live Gimkit matchmaker codes &amp; active mode.</span
+                  >
+                  <span class="ch-chip ch-tile-cap">Room Check</span>
+                </button>
               </div>
               <form
                 class="ch-card ch-form"
@@ -6767,6 +6809,7 @@
                     <button type="button" class="ch-tool-btn" data-cloak="classroom">Classroom</button>
                     <button type="button" class="ch-tool-btn" data-cloak="desmos">Desmos</button>
                     <button type="button" class="ch-tool-btn" data-cloak="canvas">Canvas</button>
+                    <button type="button" class="ch-tool-btn" data-cloak="khan">Khan Academy</button>
                     <button type="button" class="ch-tool-btn" data-cloak="reset">Reset</button>
                   </div>
                   <div class="ch-tool-status" id="chCloakStatus"></div>
@@ -6807,13 +6850,15 @@
                     <button type="button" class="ch-tool-btn" data-pu="unlock">Unlock Copy / Right-Click</button>
                     <button type="button" class="ch-tool-btn" data-pu="speed">2x Video Speed</button>
                     <button type="button" class="ch-tool-btn" data-pu="invert">Invert Colors</button>
+                    <button type="button" class="ch-tool-btn" data-pu="hideimg">Hide Images</button>
+                    <button type="button" class="ch-tool-btn" data-pu="autoscroll">Auto-Scroll</button>
                   </div>
                   <div class="ch-tool-status" id="chPuStatus"></div>
                 </div>
 
                 <div class="ch-tool-card">
                   <div class="ch-tool-head">
-                    <span class="ch-tool-title">URL &amp; Base64 Codec</span>
+                    <span class="ch-tool-title">URL, Base64 &amp; Hex Codec</span>
                     <span class="ch-tool-badge">Utility</span>
                   </div>
                   <input
@@ -6829,6 +6874,8 @@
                     <button type="button" class="ch-tool-btn" data-codec="b64d">Base64 Decode</button>
                     <button type="button" class="ch-tool-btn" data-codec="urle">URL Encode</button>
                     <button type="button" class="ch-tool-btn" data-codec="urld">URL Decode</button>
+                    <button type="button" class="ch-tool-btn" data-codec="hexe">Hex Encode</button>
+                    <button type="button" class="ch-tool-btn" data-codec="hexd">Hex Decode</button>
                   </div>
                   <input
                     class="ch-input"
@@ -6837,6 +6884,52 @@
                     readonly
                     placeholder="Output..."
                   />
+                </div>
+
+                <div class="ch-tool-card">
+                  <div class="ch-tool-head">
+                    <span class="ch-tool-title">Math &amp; Expression Solver</span>
+                    <span class="ch-tool-badge">Calc</span>
+                  </div>
+                  <p class="ch-tool-desc">
+                    Evaluate arithmetic, powers (^), sqrt(), sin/cos/tan, log(), pi, and e.
+                  </p>
+                  <input
+                    class="ch-input"
+                    id="chMathIn"
+                    type="text"
+                    placeholder="e.g. sqrt(144) + 2^5 * pi"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <div class="ch-tool-pills">
+                    <button type="button" class="ch-tool-btn primary" id="chMathEval">Solve</button>
+                    <button type="button" class="ch-tool-btn" id="chMathCopy">Copy Result</button>
+                  </div>
+                  <input
+                    class="ch-input"
+                    id="chMathOut"
+                    type="text"
+                    readonly
+                    placeholder="Result..."
+                  />
+                </div>
+
+                <div class="ch-tool-card">
+                  <div class="ch-tool-head">
+                    <span class="ch-tool-title">Bookmarklet Copier</span>
+                    <span class="ch-tool-badge">Scripts</span>
+                  </div>
+                  <p class="ch-tool-desc">
+                    Copy any bookmarklet to your clipboard and save it as a browser bookmark URL.
+                  </p>
+                  <div class="ch-tool-pills">
+                    <button type="button" class="ch-tool-btn" data-bm="edit">Page Editor</button>
+                    <button type="button" class="ch-tool-btn" data-bm="unlock">Unlock Copy</button>
+                    <button type="button" class="ch-tool-btn" data-bm="speed">Video 2x</button>
+                    <button type="button" class="ch-tool-btn" data-bm="dark">Invert Dark</button>
+                  </div>
+                  <div class="ch-tool-status" id="chBmStatus"></div>
                 </div>
               </div>
             </section>
@@ -6874,6 +6967,7 @@
             classroom: { title: "Home - Classroom", icon: "https://ssl.gstatic.com/classroom/favicon.png" },
             desmos: { title: "Desmos | Graphing Calculator", icon: "https://www.desmos.com/assets/img/apps/graphing/favicon.ico" },
             canvas: { title: "Dashboard", icon: "https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico" },
+            khan: { title: "Khan Academy | Free Online Courses", icon: "https://cdn.kastatic.org/images/favicon.ico" },
             reset: { title: "New Tab", icon: "" },
           };
 
@@ -6944,6 +7038,22 @@
                 const html = doc.documentElement;
                 html.style.filter = html.style.filter ? "" : "invert(1) hue-rotate(180deg)";
                 if (st) st.textContent = html.style.filter ? "Invert filter enabled." : "Invert filter disabled.";
+              } else if (mode === "hideimg") {
+                const imgs = doc.querySelectorAll("img, video, picture");
+                const hide = doc.documentElement.dataset.mlHideImg !== "1";
+                doc.documentElement.dataset.mlHideImg = hide ? "1" : "0";
+                imgs.forEach((el) => (el.style.visibility = hide ? "hidden" : ""));
+                if (st) st.textContent = hide ? `Hidden ${imgs.length} media item(s).` : "Media visibility restored.";
+              } else if (mode === "autoscroll") {
+                const win = frame.contentWindow;
+                if (win._mlScrollTimer) {
+                  clearInterval(win._mlScrollTimer);
+                  win._mlScrollTimer = 0;
+                  if (st) st.textContent = "Auto-scroll stopped.";
+                } else {
+                  win._mlScrollTimer = setInterval(() => win.scrollBy(0, 2), 25);
+                  if (st) st.textContent = "Auto-scroll running.";
+                }
               }
             });
           });
@@ -6959,8 +7069,58 @@
                 else if (m === "b64d") codecOut.value = decodeURIComponent(escape(atob(val)));
                 else if (m === "urle") codecOut.value = encodeURIComponent(val);
                 else if (m === "urld") codecOut.value = decodeURIComponent(val);
+                else if (m === "hexe") codecOut.value = Array.from(new TextEncoder().encode(val)).map((b) => b.toString(16).padStart(2, "0")).join(" ");
+                else if (m === "hexd") {
+                  const bytes = (val.replace(/\s+/g, "").match(/.{1,2}/g) || []).map((h) => parseInt(h, 16));
+                  codecOut.value = new TextDecoder().decode(new Uint8Array(bytes));
+                }
               } catch (err) {
                 codecOut.value = "Invalid input: " + err.message;
+              }
+            });
+          });
+
+          const mathIn = document.getElementById("chMathIn");
+          const mathOut = document.getElementById("chMathOut");
+          const evalMath = () => {
+            const raw = (mathIn?.value || "").trim();
+            if (!raw) return;
+            try {
+              const expr = raw
+                .replace(/\^/g, "**")
+                .replace(/\bpi\b/gi, "Math.PI")
+                .replace(/\be\b/g, "Math.E")
+                .replace(/\b(sqrt|sin|cos|tan|abs|log|floor|ceil|round|min|max|pow)\b/gi, (_, fn) => "Math." + fn.toLowerCase());
+              if (/[^0-9+\-*/().,%\sA-Za-z]/.test(expr)) throw new Error("Unsupported characters");
+              const res = Function(`"use strict"; return (${expr});`)();
+              mathOut.value = String(res);
+            } catch (err) {
+              mathOut.value = "Error: " + err.message;
+            }
+          };
+          document.getElementById("chMathEval")?.addEventListener("click", evalMath);
+          mathIn?.addEventListener("keydown", (e) => e.key === "Enter" && evalMath());
+          document.getElementById("chMathCopy")?.addEventListener("click", async () => {
+            if (!mathOut?.value) return;
+            try { await navigator.clipboard.writeText(mathOut.value); } catch {}
+          });
+
+          const BOOKMARKLETS = {
+            edit: "javascript:document.designMode=document.designMode==='on'?'off':'on';void(0);",
+            unlock: "javascript:['contextmenu','copy','cut','selectstart'].forEach(e=>document.addEventListener(e,x=>x.stopPropagation(),true));document.body.style.userSelect='text';void(0);",
+            speed: "javascript:document.querySelectorAll('video,audio').forEach(v=>v.playbackRate=v.playbackRate===2?1:2);void(0);",
+            dark: "javascript:document.documentElement.style.filter=document.documentElement.style.filter?'':'invert(1) hue-rotate(180deg)';void(0);",
+          };
+          document.querySelectorAll("[data-bm]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const code = BOOKMARKLETS[btn.dataset.bm];
+              const st = document.getElementById("chBmStatus");
+              if (!code) return;
+              try {
+                await navigator.clipboard.writeText(code);
+                if (st) st.textContent = `Copied "${btn.textContent}" bookmarklet to clipboard.`;
+              } catch {
+                if (st) st.textContent = code;
               }
             });
           });

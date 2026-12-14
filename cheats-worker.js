@@ -319,6 +319,38 @@ class CheatsSession {
     }
 
     if (action === "joinBlooket") {
+      const game = String(msg.game || "blooket").toLowerCase();
+      const pin = String(msg.pin || "").trim();
+      if (game === "quizizz") {
+        try {
+          const r = await fetch("https://game.quizizz.com/play-api/v5/checkRoom", {
+            method: "POST",
+            headers: { "content-type": "application/json", "User-Agent": "Mozilla/5.0 MathLab/1.0" },
+            body: JSON.stringify({ roomCode: pin }),
+            signal: AbortSignal.timeout(6000),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.room) return fail(`Quizizz room ${pin} not found.`);
+          return fail(`Quizizz room ${pin} is live (${d.room.type || "quiz"}), but Quizizz bot auth requires a player account token.`);
+        } catch (err) {
+          return fail(err.message || "Could not reach Quizizz.");
+        }
+      }
+      if (game === "gimkit") {
+        try {
+          const r = await fetch("https://www.gimkit.com/api/matchmaker/find-info-from-code", {
+            method: "POST",
+            headers: { "content-type": "application/json", "User-Agent": "Mozilla/5.0 MathLab/1.0" },
+            body: JSON.stringify({ code: pin }),
+            signal: AbortSignal.timeout(6000),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.roomId) return fail(`Gimkit code ${pin} not found.`);
+          return fail(`Gimkit room ${pin} is live (${d.mode || "game"}), but Gimkit requires interactive browser join.`);
+        } catch (err) {
+          return fail(err.message || "Could not reach Gimkit.");
+        }
+      }
       return fail("Blooket live bot joining requires browser Turnstile verification. Kahoot (up to 25 bots) and Workspace Tools are ready.");
     }
 

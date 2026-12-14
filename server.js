@@ -135,7 +135,7 @@ cheatsWss.on("connection", (ws) => {
   ws.send(
     JSON.stringify({
       event: "hello",
-      caps: { maxAmount: { kahoot: MAX_BOTS, blooket: MAX_BOTS } },
+      caps: { maxAmount: { kahoot: MAX_BOTS, blooket: MAX_BOTS, quizizz: MAX_BOTS, gimkit: MAX_BOTS } },
     }),
   );
   ws.on("message", (raw) => {
