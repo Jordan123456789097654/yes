@@ -1127,7 +1127,7 @@ function getSearchEngine() {
 }
 function resolveUrl(e) {
   if (!e) return null;
-  if (/^opium:/i.test(e)) return getSearchEngine() + encodeURIComponent(e);
+  if (/^mathlab:/i.test(e)) return getSearchEngine() + encodeURIComponent(e);
   if (/^https?:\/\//i.test(e)) return e;
   if (e.includes(".") && !e.includes(" "))
     try {
@@ -1236,7 +1236,7 @@ function _showAdsNotice() {
   const n = showToast(
     "Read me",
     [
-      "Ads help keep opium running for free.",
+      "MathLab is running locally.",
       "Ignore any ad or pop up that asks you to download something, install an extension, or enable notifications. Those are NOT from us.",
     ],
     0,
@@ -2195,12 +2195,7 @@ const _tabHost = (e) => {
     }
   },
   _isWebUrl = (e) => /^https?:\/\//i.test(e || ""),
-  _tabFallbackIcon = (e) => {
-    const t = _tabHost(e);
-    return t
-      ? imgProxy("https://www.google.com/s2/favicons?domain=" + t + "&sz=64")
-      : "";
-  };
+  _tabFallbackIcon = () => "";
 function _pageFavicon(e) {
   try {
     const t = [
@@ -2284,7 +2279,7 @@ let _cloudTab = null,
 function _opmKind(e) {
   if (!e) return "";
   if (/^https?:\/\//i.test(e)) return "web";
-  const t = /^opium:\/\/([a-z]+)\/?(.*)$/i.exec(e),
+  const t = /^mathlab:\/\/([a-z]+)\/?(.*)$/i.exec(e),
     n = t && t[1].toLowerCase();
   return n && OPM_PAGES[n]
     ? t[2] && "games" === n
@@ -2311,7 +2306,7 @@ const _opmMenuTab = (e, t) =>
     null,
   _opmFull = () => tabs.length >= OPM_MAX_TABS,
   _opmSafeUrl = (e) =>
-    /^opium:\/\/games\/cloud\//.test(e) ? "opium://games" : e,
+    /^mathlab:\/\/games\/cloud\//.test(e) ? "mathlab://games" : e,
   _SPK =
     '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>',
   _SND = {
@@ -2938,7 +2933,7 @@ function _opmScreen(e, t) {
 }
 function _opmOpen(e) {
   const t = activeTab(),
-    n = "opium://" + e,
+    n = "mathlab://" + e,
     o = _opmMenuTab(n, t);
   if (t && t.url !== n) {
     if (o) return selectTab(o.id);
@@ -3128,9 +3123,9 @@ const _gameSlug = (e) =>
       : "cloud" === e.source
         ? e.key
         : e._norm || _normalizeGameName(e.name),
-  _gameUrl = (e) => "opium://games/" + e.source + "/" + _gameSlug(e);
+  _gameUrl = (e) => "mathlab://games/" + e.source + "/" + _gameSlug(e);
 async function _gameFind(e) {
-  const t = /^opium:\/\/games\/([^/]+)\/(.+)$/.exec(e);
+  const t = /^mathlab:\/\/games\/([^/]+)\/(.+)$/.exec(e);
   return t
     ? "cloud" === t[1]
       ? (_cloudGames.length || (_cloudGames = await loadCloudGames()),
@@ -3177,7 +3172,7 @@ async function _opmGameStart(e) {
         _cloudTab && _cloudTab !== e)
       ) {
         const e = _cloudTab;
-        (_opmGameEnd(e), _opmEvict(e, "opium://games"));
+        (_opmGameEnd(e), _opmEvict(e, "mathlab://games"));
       }
       ((_cloudTab = e), _updateHomeView(), startCloudGame(a.key, a.name));
     } else o.firstChild.textContent = "game not found";
@@ -3224,7 +3219,7 @@ function _opmMovieStart(e, t, n) {
   )
     return;
   const r =
-    "opium://movies/" +
+    "mathlab://movies/" +
     e.type +
     "/" +
     e.tid +
@@ -3232,7 +3227,7 @@ function _opmMovieStart(e, t, n) {
   if (_mvTab && _mvTab !== s) {
     const e = _mvTab;
     ((_mvTab = null),
-      "movie" === _opmKind(e.url) && _opmEvict(e, "opium://movies"));
+      "movie" === _opmKind(e.url) && _opmEvict(e, "mathlab://movies"));
   }
   if (((_mvTab = s), (s.mvTitle = e.title), s.url === r))
     return ((s.title = e.title), renderTabs());
@@ -3248,16 +3243,16 @@ function _opmMovieClosed() {
     e &&
       tabs.includes(e) &&
       "movie" === _opmKind(e.url) &&
-      (_opmMenuTab("opium://movies", e)
+      (_opmMenuTab("mathlab://movies", e)
         ? (e.hist[e.hi] = "")
-        : e.hi > 0 && "opium://movies" === e.hist[e.hi - 1]
+        : e.hi > 0 && "mathlab://movies" === e.hist[e.hi - 1]
           ? e.hi--
-          : (e.hist[e.hi] = "opium://movies"),
+          : (e.hist[e.hi] = "mathlab://movies"),
       _opmSet(e, !0)));
 }
 async function _opmMovieOpen(e) {
   const t = e.url,
-    n = /^opium:\/\/movies\/(movie|tv)\/(\d+)(?:\/(\d+)\/(\d+))?$/.exec(t);
+    n = /^mathlab:\/\/movies\/(movie|tv)\/(\d+)(?:\/(\d+)\/(\d+))?$/.exec(t);
   try {
     await _mvLoadLib();
   } catch (r) {}
@@ -3265,7 +3260,7 @@ async function _opmMovieOpen(e) {
   const o = n && _mv.lib.get(n[1] + ":" + n[2]);
   if (!o)
     return (
-      (e.hist[e.hi] = _opmMenuTab("opium://movies", e) ? "" : "opium://movies"),
+      (e.hist[e.hi] = _opmMenuTab("mathlab://movies", e) ? "" : "mathlab://movies"),
       _opmSet(e)
     );
   const a = "tv" === n[1],
@@ -3578,7 +3573,7 @@ function _opmNewTabAt(e) {
     selectTab(t.id));
 }
 function _opmDupUrl(e) {
-  const t = "movie" === _opmKind(e.url) ? "opium://movies" : _opmSafeUrl(e.url);
+  const t = "movie" === _opmKind(e.url) ? "mathlab://movies" : _opmSafeUrl(e.url);
   return _opmFull() || (OPM_PAGES[_opmKind(t)] && tabs.some((e) => e.url === t))
     ? ""
     : t || "new";
@@ -3639,7 +3634,7 @@ function closeTab(e) {
     _opmClosed.length > 10 && _opmClosed.shift(),
     1 === tabs.length && _createTab(),
     tabs.splice(tabs.indexOf(n), 1),
-    "opium://cheats" !== n.url || _chWanted() || _chShutdown(),
+    "mathlab://cheats" !== n.url || _chWanted() || _chShutdown(),
     n.id === activeTabId &&
       (_runFrameLoadingCleanup(),
       selectTab(
@@ -4602,7 +4597,7 @@ function _chWsUrl() {
     return "wss://cdn.kcchallengevbc.com" + CH_PATH;
   }
 }
-const _chWanted = () => tabs.some((e) => "opium://cheats" === e.url),
+const _chWanted = () => tabs.some((e) => "mathlab://cheats" === e.url),
   _chWispReady = () =>
     void 0 !== window.WlspPing || void 0 !== window.WlspIsBackup;
 function _chConnect(e) {
@@ -6682,7 +6677,10 @@ function _repoUrl(e) {
   if (/^lightspeedsystems-inc\/congenialBassoon(?:@|$)/.test(e)) {
     return `${location.origin}/stuff/congenialBassoon/`;
   }
-  return window.assetsBase || `${location.origin}/stuff/`;
+  if (/^lightspeedsystems-inc\/storage(?:@|$)/.test(e)) {
+    return window.assetsBase || `${location.origin}/stuff/`;
+  }
+  return `https://cdn.jsdelivr.net/gh/${e}/`;
 }
 window._repoUrl = _repoUrl;
 const LUMIN_BLOCKED = /a\.luminsdk\.com/i,
@@ -6716,9 +6714,8 @@ function _withLuminHook(e) {
   }
   return (n.then(t, t), n);
 }
-const _luminScriptPromise = _withLuminHook(() =>
-  loadScript(getBase() + "/notlumin.sdk.js"),
-);
+const _luminScriptPromise = Promise.reject(new Error("disabled"));
+_luminScriptPromise.catch(() => {});
 function _srcTimeout(e, t = 15e3) {
   return Promise.race([
     e,
@@ -6770,24 +6767,7 @@ function _filterByName(e, t) {
   return n ? e.filter((e) => e._norm && e._norm.includes(n)) : e;
 }
 async function _fetchAllLuminGames() {
-  await _initLumin();
-  const e = [];
-  let t = 1,
-    n = 1;
-  do {
-    const o = await Lumin.getGames({ page: t, limit: 99999 });
-    ((o.games || []).forEach((t) =>
-      e.push({
-        source: "lumin",
-        name: t.name,
-        id: t.id,
-        image_token: t.image_token,
-      }),
-    ),
-      (n = o.pages || 1),
-      t++);
-  } while (t <= n);
-  return e;
+  return [];
 }
 async function _fetchAllGnmGames() {
   return (await (await fetch(GNM.index)).json())
@@ -6852,9 +6832,7 @@ async function _fetchNewGames(e) {
       source: e,
       name: t.name,
       url: _repoUrl(t.author) + t.file,
-      cover: t.cover_author
-        ? _repoUrl(t.cover_author) + t.cover_file
-        : _tileCover(t.name),
+      cover: _tileCover(t.name),
     }));
 }
 function _finalizeGamesCatalog(e) {
@@ -6893,15 +6871,9 @@ async function _loadGamesCatalog() {
           o = !1,
           a = !1;
         const [s, r, i, c, l] = await Promise.all([
-            _srcTimeout(_fetchAllLuminGames()).catch(() => []),
-            e && Array.isArray(e.gnm)
-              ? e.gnm
-              : _srcTimeout(_fetchAllGnmGames()).catch(() => ((t = !0), [])),
-            e && Array.isArray(e.seraph)
-              ? e.seraph
-              : _srcTimeout(_fetchGmshelfGames("seraph")).catch(
-                  () => ((n = !0), []),
-                ),
+            Promise.resolve([]),
+            Promise.resolve([]),
+            Promise.resolve([]),
             e && Array.isArray(e.ugs)
               ? e.ugs
               : _srcTimeout(_fetchNewGames("ugs")).catch(() => ((o = !0), [])),
@@ -7184,7 +7156,7 @@ function _openGamePlayerShell(e, t = activeTab()) {
   const a = (t.gf = document.createElement("iframe"));
   return (
     (a.className = "opm-gf"),
-    a.setAttribute("allow", "autoplay; fullscreen; pointer-lock; gamepad"),
+    a.setAttribute("allow", "autoplay; fullscreen; gamepad"),
     n.appendChild(a),
     a.addEventListener("load", () => {
       (_opmKeysIn(a.contentWindow),
@@ -7575,15 +7547,7 @@ const saveControllerMap = () => {
   } catch {}
 };
 function getBase() {
-  let e;
-  return (
-    (e = window.devMode
-      ? window.serverList?.[0] || "cdn.kcchallengevbc.com"
-      : window.wlspServer?.includes("://")
-        ? window.wlspServer.split("://")[1].split("/")[0]
-        : "cdn.kcchallengevbc.com"),
-    e.includes("://") ? e.replace("/wi/", "") : `https://${e}`
-  );
+  return location.origin;
 }
 async function stratusApi(e, t = "GET", n, o) {
   const a = `${getBase()}/cg`,
@@ -9275,7 +9239,7 @@ const _mvBase = () => getBase() + "/movies",
     !!e && e.dur > 0 && (e.pos >= e.dur * MV_DONE || e.dur - e.pos <= 90),
   _mvErrText = (e) =>
     e && e.held
-      ? "The movie server didn't answer. Reload opium and try again."
+      ? "The movie server didn't answer. Reload MathLab and try again."
       : e && 429 === e.status
         ? "Too many requests. Wait a few seconds and try again."
         : "Couldn't load that. Try again in a moment.",

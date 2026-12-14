@@ -74,11 +74,11 @@
         --vh: 1vh;
         --tog-w: clamp(36px, 5vw, 44px);
         --tog-h: clamp(20px, 2.8vw, 24px);
-        --accent: #8b7cf6;
-        --accent-bright: #a78bfa;
-        --accent-dim: #6d5cd6;
-        --accent-glow: rgba(139, 124, 246, 0.35);
-        --omni-bg: #0e0e16;
+        --accent: #06b6d4;
+        --accent-bright: #22d3ee;
+        --accent-dim: #0891b2;
+        --accent-glow: rgba(34, 211, 238, 0.28);
+        --omni-bg: #0d1117;
         --omni-border: rgba(255, 255, 255, 0.1);
         --logo-accent: var(--accent-bright);
       }
@@ -86,9 +86,9 @@
       body {
         height: calc(var(--vh) * 100);
         overflow: hidden;
-        background: #080810;
-        font-family: "Inter", sans-serif;
-        color: #e0e0e0;
+        background: #090c10;
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        color: #e6edf3;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -4731,6 +4731,245 @@
           padding-right: 6px;
         }
       }
+
+      /* === MathLab Original Workspace Design System === */
+      canvas#stars,
+      .hw-deco,
+      .xm-deco,
+      .tg-deco,
+      .hw-bg,
+      .xm-bg,
+      .tg-bg {
+        display: none !important;
+      }
+
+      #homePage {
+        background-color: #090c10;
+        background-image:
+          radial-gradient(ellipse 75% 50% at 50% 0%, rgba(6, 182, 212, 0.14), transparent 70%),
+          radial-gradient(ellipse 50% 40% at 85% 90%, rgba(16, 185, 129, 0.08), transparent 65%),
+          linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      }
+
+      .ml-hero {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        width: 100%;
+        max-width: 780px;
+        margin-bottom: 20px;
+      }
+
+      .ml-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .ml-logo-badge {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 8px 22px rgba(6, 182, 212, 0.35));
+      }
+
+      .ml-logo-badge svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .ml-wordmark-text {
+        font-size: clamp(32px, 5vw, 44px);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        background: linear-gradient(135deg, #ffffff 30%, #a5f3fc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .ml-pill-sub {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 13px;
+        border-radius: 999px;
+        background: rgba(13, 17, 23, 0.85);
+        border: 1px solid rgba(34, 211, 238, 0.22);
+        color: #94a3b8;
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+      }
+
+      .ml-pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 8px #10b981;
+      }
+
+      #homePage .search-wrap,
+      #homePage .shortcuts {
+        width: 100%;
+        max-width: 780px !important;
+      }
+
+      #homePage .tagline {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        #homePage {
+          padding-left: 108px !important;
+          padding-right: 32px !important;
+        }
+
+        .bottom-nav {
+          top: 94px !important;
+          bottom: 14px !important;
+          left: 14px !important;
+          right: auto !important;
+          width: 78px !important;
+          flex-direction: column !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          padding: 12px 6px !important;
+          border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .bottom-nav.hidden {
+          transform: translateX(calc(-100% - 20px)) !important;
+        }
+
+        .bottom-nav .nav-items {
+          flex-direction: column !important;
+          align-items: stretch !important;
+          width: 100% !important;
+          gap: 6px !important;
+        }
+
+        .bottom-nav .nav-item {
+          flex-direction: column !important;
+          padding: 9px 4px !important;
+          border-radius: 10px !important;
+          gap: 4px !important;
+        }
+
+        .bottom-nav .nav-stats {
+          align-items: center !important;
+          text-align: center !important;
+          padding: 6px 2px 0 !important;
+          border-top: 1px solid rgba(255, 255, 255, 0.07);
+          width: 100%;
+        }
+
+        .bottom-nav > :last-child:not(.nav-items):not(.nav-stats) {
+          display: none !important;
+        }
+      }
+
+      .search-bar {
+        border-radius: 12px !important;
+        background: rgba(13, 17, 23, 0.92) !important;
+        border: 1px solid rgba(255, 255, 255, 0.11) !important;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45) !important;
+        backdrop-filter: blur(14px);
+        transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+      }
+
+      .search-bar:focus-within {
+        border-color: rgba(34, 211, 238, 0.6) !important;
+        box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14), 0 14px 40px rgba(0, 0, 0, 0.55) !important;
+      }
+
+      .ptab-strip {
+        background: #0d1117 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+      }
+
+      .ptab {
+        border-radius: 8px !important;
+        border: 1px solid transparent !important;
+        transition: background 0.15s ease, border-color 0.15s ease !important;
+      }
+
+      .ptab.active {
+        background: rgba(34, 211, 238, 0.1) !important;
+        border-color: rgba(34, 211, 238, 0.28) !important;
+        color: #f0f9ff !important;
+      }
+
+      .navbar {
+        background: #0d1117 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+      }
+
+      .address-bar {
+        border-radius: 9px !important;
+        background: #161b22 !important;
+        border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      }
+
+      .address-bar:focus-within {
+        border-color: rgba(34, 211, 238, 0.55) !important;
+      }
+
+      .bottom-nav {
+        background: rgba(13, 17, 23, 0.86) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 16px !important;
+        backdrop-filter: blur(18px) !important;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55) !important;
+      }
+
+      .nav-item:hover,
+      .nav-item.active {
+        color: #22d3ee !important;
+        background: rgba(34, 211, 238, 0.09) !important;
+      }
+
+      .shortcut-item {
+        border-radius: 12px !important;
+        background: rgba(13, 17, 23, 0.72) !important;
+        border: 1px solid rgba(255, 255, 255, 0.07) !important;
+        transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease !important;
+      }
+
+      .shortcut-item:hover {
+        transform: translateY(-2px);
+        border-color: rgba(34, 211, 238, 0.35) !important;
+        background: rgba(22, 27, 34, 0.9) !important;
+      }
+
+      .games-screen,
+      .movies-screen,
+      .ai-screen,
+      .effects-screen,
+      .cheats-screen,
+      .settings-screen {
+        background: #090c10 !important;
+      }
+
+      .screen-header {
+        background: rgba(13, 17, 23, 0.9) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      }
+
+      .screen-header-title {
+        background: linear-gradient(135deg, #ffffff 25%, #22d3ee 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
     </style>
   </head>
 
@@ -5046,8 +5285,46 @@
       <div class="ptab-views" id="tabViews">
         <iframe id="frame" src="about:blank"></iframe>
         <div class="content" id="homePage">
-          <div class="wordmark">
-            <span style="font-size: 64px; font-weight: 700; letter-spacing: -0.03em; color: #ffffff; line-height: 1.05; display: inline-block;">MathLab</span>
+          <div class="wordmark ml-hero">
+            <div class="ml-brand-row">
+              <div class="ml-logo-badge" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="mlHexGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#22d3ee" />
+                      <stop offset="55%" stop-color="#06b6d4" />
+                      <stop offset="100%" stop-color="#10b981" />
+                    </linearGradient>
+                    <linearGradient id="mlBgGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0f172a" />
+                      <stop offset="100%" stop-color="#091118" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M32 4L56 17.85V46.15L32 60L8 46.15V17.85L32 4Z"
+                    fill="url(#mlBgGrad)"
+                    stroke="url(#mlHexGrad)"
+                    stroke-width="3.2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M19 42V22L32 34L45 22V42"
+                    stroke="url(#mlHexGrad)"
+                    stroke-width="4.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="32" cy="15.5" r="2.6" fill="#22d3ee" />
+                  <circle cx="19" cy="42" r="2.2" fill="#10b981" />
+                  <circle cx="45" cy="42" r="2.2" fill="#10b981" />
+                </svg>
+              </div>
+              <span class="ml-wordmark-text">MathLab</span>
+            </div>
+            <div class="ml-pill-sub">
+              <span class="ml-pill-dot" aria-hidden="true"></span>
+              <span>Private Web Workspace &amp; Proxy</span>
+            </div>
           </div>
           <div class="tagline" id="tagline"></div>
           <div class="search-wrap" id="searchWrap">
@@ -5119,16 +5396,11 @@
             onclick="toggleSettings()"
             style="cursor: default"
           >
-            <span class="screen-header-title" role="img"
-              ><svg
-                class="hdr-logo"
-                aria-hidden="true"
-                focusable="false"
-                viewBox="5.6 -601.4 2205.1 829.8"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <use href="#opium-plain-art" /></svg
-            ></span>
+            <span
+              class="screen-header-title"
+              style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.25rem; line-height: 1"
+              >MathLab</span
+            >
             <span class="screen-header-sub">settings</span>
           </div>
           <button
@@ -5240,7 +5512,7 @@
       <div class="game-player-loading" id="gamePlayerLoading">loading…</div>
       <iframe
         id="gameFrame"
-        allow="autoplay; fullscreen; pointer-lock; gamepad"
+        allow="autoplay; fullscreen; gamepad"
       ></iframe>
       <div id="cloudVideoWrap">
         <video id="cloudVideo" autoplay playsinline muted></video>
@@ -5889,16 +6161,11 @@
           onclick="closeGames()"
           style="cursor: default"
         >
-          <span class="screen-header-title" role="img"
-            ><svg
-              class="hdr-logo"
-              aria-hidden="true"
-              focusable="false"
-              viewBox="5.6 -601.4 2205.1 829.8"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <use href="#opium-plain-art" /></svg
-          ></span>
+          <span
+            class="screen-header-title"
+            style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.25rem; line-height: 1"
+            >MathLab</span
+          >
           <span class="screen-header-sub">games</span>
         </div>
         <div class="games-search-bar">
@@ -5938,16 +6205,11 @@
           onclick="closeCheats()"
           style="cursor: default"
         >
-          <span class="screen-header-title" role="img"
-            ><svg
-              class="hdr-logo"
-              aria-hidden="true"
-              focusable="false"
-              viewBox="5.6 -601.4 2205.1 829.8"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <use href="#opium-plain-art" /></svg
-          ></span>
+          <span
+            class="screen-header-title"
+            style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.25rem; line-height: 1"
+            >MathLab</span
+          >
           <span class="screen-header-sub">cheats</span>
         </div>
         <button class="screen-minimize-btn" onclick="closeCheats()">
@@ -6419,16 +6681,11 @@
           onclick="closeMovies()"
           style="cursor: default"
         >
-          <span class="screen-header-title" role="img"
-            ><svg
-              class="hdr-logo"
-              aria-hidden="true"
-              focusable="false"
-              viewBox="5.6 -601.4 2205.1 829.8"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <use href="#opium-plain-art" /></svg
-          ></span>
+          <span
+            class="screen-header-title"
+            style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.25rem; line-height: 1"
+            >MathLab</span
+          >
           <span class="screen-header-sub">movies</span>
         </div>
         <div class="games-search-bar">
@@ -6500,16 +6757,11 @@
               "
               style="cursor: default"
             >
-              <span class="screen-header-title" role="img"
-                ><svg
-                  class="hdr-logo"
-                  aria-hidden="true"
-                  focusable="false"
-                  viewBox="5.6 -601.4 2205.1 829.8"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <use href="#opium-plain-art" /></svg
-              ></span>
+              <span
+                class="screen-header-title"
+                style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.25rem; line-height: 1"
+                >MathLab</span
+              >
               <span class="screen-header-sub">AI</span>
             </div>
           </div>
@@ -6744,16 +6996,11 @@
           onclick="closeEffects()"
           style="cursor: default"
         >
-          <span class="screen-header-title" role="img"
-            ><svg
-              class="hdr-logo"
-              aria-hidden="true"
-              focusable="false"
-              viewBox="5.6 -601.4 2205.1 829.8"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <use href="#opium-plain-art" /></svg
-          ></span>
+          <span
+            class="screen-header-title"
+            style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.25rem; line-height: 1"
+            >MathLab</span
+          >
           <span class="screen-header-sub">soundboard</span>
         </div>
         <div class="effects-search-bar">

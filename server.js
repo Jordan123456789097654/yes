@@ -57,9 +57,43 @@ function sendFile(res, filePath, statusCode = 200) {
   });
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   const reqUrl = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   let reqPath = decodeURIComponent(reqUrl.pathname);
+
+  if (reqPath === "/img") {
+    try {
+      const encoded = reqUrl.search.slice(1);
+      const targetUrl = Buffer.from(encoded, "base64").toString("utf8");
+      if (!/^https?:\/\//i.test(targetUrl)) {
+        res.writeHead(400);
+        return res.end("Invalid URL");
+      }
+      const upstream = await fetch(targetUrl, {
+        signal: AbortSignal.timeout(6000),
+        headers: { "User-Agent": "Mozilla/5.0 MathLab/1.0" },
+      });
+      if (!upstream.ok) {
+        res.writeHead(upstream.status);
+        return res.end();
+      }
+      const buf = Buffer.from(await upstream.arrayBuffer());
+      res.writeHead(200, {
+        "Content-Type": upstream.headers.get("content-type") || "image/png",
+        "Cache-Control": "public, max-age=86400",
+        "Access-Control-Allow-Origin": "*",
+      });
+      return res.end(buf);
+    } catch {
+      res.writeHead(502);
+      return res.end();
+    }
+  }
+
+  if (reqPath.startsWith("/cg/")) {
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    return res.end(reqPath === "/cg/games" ? "[]" : "{}");
+  }
 
   if (reqPath === "/") {
     reqPath = "/index.html";
