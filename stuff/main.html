@@ -5050,6 +5050,11 @@
         color: #10b981;
         min-height: 16px;
       }
+
+      #blooketScreen.open {
+        display: flex !important;
+        flex-direction: column;
+      }
     </style>
   </head>
 
@@ -6367,9 +6372,6 @@
                   type="button"
                   role="radio"
                   aria-checked="false"
-                  aria-disabled="true"
-                  disabled
-                  style="opacity: 0.42; filter: grayscale(1); cursor: not-allowed;"
                   data-g="blooket"
                 >
                   <span class="ch-tile-top">
@@ -6385,9 +6387,9 @@
                   </span>
                   <span class="ch-tile-name">Blooket</span>
                   <span class="ch-tile-desc"
-                    >Coming soon.</span
+                    >Open embedded Blooket Botter (schoolcheats.net).</span
                   >
-                  <span class="ch-chip ch-tile-cap">Coming Soon</span>
+                  <span class="ch-chip ch-tile-cap">mathlab://blooket</span>
                 </button>
                 <button
                   class="ch-tile"
@@ -7129,6 +7131,47 @@
           });
         })();
       </script>
+    </div>
+
+    <div class="cheats-screen" id="blooketScreen">
+      <div class="screen-header">
+        <div
+          class="screen-header-left"
+          onclick="typeof closeActiveMenuTab === 'function' ? closeActiveMenuTab() : document.querySelector('.ptab.active .ptab-x')?.click()"
+          style="cursor: default"
+        >
+          <span
+            class="screen-header-title"
+            style="font-weight: 700; letter-spacing: -0.02em; font-size: 1.25rem; line-height: 1"
+            >MathLab</span
+          >
+          <span class="screen-header-sub">blooket</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+          <button
+            class="ch-tool-btn"
+            type="button"
+            onclick="const f=document.getElementById('blooketFrame'); if(f) f.src=sjEncode('https://blooketbot.schoolcheats.net/');"
+          >Reload</button>
+          <button
+            class="ch-tool-btn"
+            type="button"
+            onclick="window.open('https://blooketbot.schoolcheats.net/', '_blank', 'noopener')"
+          >Open in New Tab</button>
+          <button
+            class="screen-minimize-btn"
+            onclick="document.querySelector('.ptab.active .ptab-x')?.click()"
+          >
+            <svg viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" /></svg>
+          </button>
+        </div>
+      </div>
+      <iframe
+        id="blooketFrame"
+        src="about:blank"
+        style="flex:1;width:100%;height:100%;border:0;background:#090c10"
+        allow="autoplay; fullscreen; gamepad"
+      ></iframe>
     </div>
 
     <div class="movies-screen" id="moviesScreen">

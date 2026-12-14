@@ -1127,6 +1127,7 @@ function getSearchEngine() {
 }
 function resolveUrl(e) {
   if (!e) return null;
+  if (_opmKind(e)) return e.toLowerCase();
   if (/^mathlab:/i.test(e)) return getSearchEngine() + encodeURIComponent(e);
   if (/^https?:\/\//i.test(e)) return e;
   if (e.includes(".") && !e.includes(" "))
@@ -2255,15 +2256,24 @@ function _tabFavNode(e) {
 const OPM_PAGES = {
     games: { title: "Games", screen: "gamesScreen", nav: "navGames" },
     cheats: { title: "Cheats", screen: "cheatsScreen", nav: "navCheats" },
+    blooket: { title: "Blooket", screen: "blooketScreen", nav: "navCheats" },
     movies: { title: "Movies", screen: "moviesScreen", nav: "navMovies" },
     effects: { title: "Effects", screen: "effectsScreen", nav: "navEffects" },
     ai: { title: "AI", screen: "aiScreen", nav: "navAI" },
   },
   OPM_UNLOAD_MS = 18e4,
   OPM_MAX_TABS = 8,
+  _blooketShow = () => {
+    const f = document.getElementById("blooketFrame");
+    if (f && (!f.src || f.src === "about:blank")) {
+      f.src = sjEncode("https://blooketbot.schoolcheats.net/");
+    }
+  },
+  _blooketHide = () => {},
   _OPM_SCREENS = {
     games: [_gamesShow, _gamesHide],
     cheats: [_cheatsShow, _cheatsHide],
+    blooket: [_blooketShow, _blooketHide],
     movies: [_moviesShow, _moviesHide],
     effects: [_effectsShow, _effectsHide],
     ai: [_aiShow, _aiHide],
@@ -6256,8 +6266,9 @@ function _cheatsHide() {
     })(_chEl("chNavLocked")),
     _chEl("chTiles").addEventListener("click", (e) => {
       const t = e.target.closest(".ch-tile");
-      t &&
-        !t.disabled &&
+      if (!t) return;
+      if ("blooket" === t.dataset.g) return openTab("mathlab://blooket");
+      !t.disabled &&
         "true" !== t.getAttribute("aria-disabled") &&
         !_ch.joining &&
         ((_ch.game = t.dataset.g), _chSave(), _chPaint());
