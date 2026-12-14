@@ -6863,7 +6863,7 @@ async function _loadGamesCatalog() {
     (_gamesState.fetchPromise ||
       ((_gamesState.fetchPromise = (async () => {
         const e = await _loadGamesCacheEntry(
-          "games",
+          "games_v2",
           (e) => e && "object" == typeof e,
         );
         let t = !1,
@@ -6887,7 +6887,7 @@ async function _loadGamesCatalog() {
           o || (d.ugs = c),
           a || (d.ckv = l),
           ["gnm", "seraph", "ugs", "ckv"].some((t) => d[t] !== e?.[t]) &&
-            _saveGamesCacheEntry("games", d));
+            _saveGamesCacheEntry("games_v2", d));
         const m = new Set(),
           u = [
             ...s.filter((e) => !m.has(e.id) && (m.add(e.id), !0)),
