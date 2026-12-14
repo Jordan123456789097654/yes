@@ -6700,6 +6700,9 @@ async function _deleteBookmark(e) {
   }
 }
 function _repoUrl(e) {
+  if (/^lightspeedsystems-inc\/congenialBassoon(?:@|$)/.test(e)) {
+    return `${location.origin}/stuff/congenialBassoon/`;
+  }
   if (!window.assetsBase) return `https://cdn.jsdelivr.net/gh/${e}/`;
   if (!/^lightspeedsystems-inc\/storage(?:@|$)/.test(e)) {
     return `https://cdn.jsdelivr.net/gh/${e}/`;
@@ -11575,6 +11578,7 @@ function _mpHlsLib() {
     : _hlsP ||
         (_hlsP = new Promise((e, t) => {
           const n = [
+              "/stuff/vendor/hls.min.js",
               "https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js",
               "https://unpkg.com/hls.js@1/dist/hls.min.js",
             ],
