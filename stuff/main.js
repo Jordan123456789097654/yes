@@ -2264,12 +2264,17 @@ const OPM_PAGES = {
   OPM_UNLOAD_MS = 18e4,
   OPM_MAX_TABS = 8,
   _blooketShow = () => {
+    const s = document.getElementById("blooketScreen");
+    s && s.classList.add("open");
     const f = document.getElementById("blooketFrame");
     if (f && (!f.src || f.src === "about:blank")) {
       f.src = sjEncode("https://blooketbot.schoolcheats.net/");
     }
   },
-  _blooketHide = () => {},
+  _blooketHide = () => {
+    const s = document.getElementById("blooketScreen");
+    s && s.classList.remove("open");
+  },
   _OPM_SCREENS = {
     games: [_gamesShow, _gamesHide],
     cheats: [_cheatsShow, _cheatsHide],
@@ -6267,7 +6272,7 @@ function _cheatsHide() {
     _chEl("chTiles").addEventListener("click", (e) => {
       const t = e.target.closest(".ch-tile");
       if (!t) return;
-      if ("blooket" === t.dataset.g) return openTab("mathlab://blooket");
+      if ("blooket" === t.dataset.g) return _opmOpen("blooket");
       !t.disabled &&
         "true" !== t.getAttribute("aria-disabled") &&
         !_ch.joining &&
