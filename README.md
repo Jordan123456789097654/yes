@@ -1,4 +1,4 @@
-# Opium Unified Repository
+# MathLab Unified Repository
 
 A single, unobfuscated, Prettier-formatted repository containing the frontend, service worker, local assets, and a zero-dependency Node.js server.
 

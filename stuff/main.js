@@ -320,7 +320,7 @@ const SETTINGS = {
       prompt: !1,
     },
     {
-      name: "opiumBLOX launcher",
+      name: "MathLab BLOX launcher",
       domain: ["roblox.com", "*.roblox.com"],
       prompt: !1,
       code: "",
@@ -360,7 +360,7 @@ const SETTINGS = {
           e.push("empty " + n);
           continue;
         }
-        const a = EXTENSIONS.find((e) => "opiumBLOX launcher" === e.name);
+        const a = EXTENSIONS.find((e) => "MathLab BLOX launcher" === e.name);
         if (!a) {
           e.push("no entry " + n);
           continue;
@@ -608,18 +608,8 @@ Object.entries(SETTINGS).forEach(([e, t]) => {
       n.callback && n.callback(n._value, !0));
   });
 });
-const taglineEl = document.getElementById("tagline"),
-  taglineLink = document.createElement("a");
-((taglineLink.href = "https://dsc.gg/opiumbest"),
-  (taglineLink.target = "_blank"),
-  (taglineLink.rel = "noopener noreferrer"),
-  (taglineLink.textContent = "dsc.gg/opiumbest"),
-  taglineEl.appendChild(taglineLink));
-const taglineNotice = document.createElement("div");
-((taglineNotice.className = "tagline-notice"),
-  (taglineNotice.textContent =
-    "We are often targeted directly by blockers, please join the discord so you can constantly get new unblocked links"),
-  taglineEl.appendChild(taglineNotice));
+const taglineEl = document.getElementById("tagline");
+taglineEl.textContent = "MathLab";
 let _oDBPromise = null,
   _oMigratePromise = null;
 const grid = document.getElementById("shortcuts");
