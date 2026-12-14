@@ -6240,7 +6240,7 @@ function _cheatsHide() {
 }
 (() => {
   const e = _chLoad();
-  (_CH_NAME[e.game] && (_ch.game = e.game),
+  (_CH_NAME[e.game] && "blooket" !== e.game && (_ch.game = e.game),
     e.amount > 0 && (_ch.amt = Math.floor(e.amount)),
     ["off", "random", "correct"].includes(e.mode) && (_ch.want = e.mode),
     (_chEl("chPrefix").value =
@@ -6256,7 +6256,11 @@ function _cheatsHide() {
     })(_chEl("chNavLocked")),
     _chEl("chTiles").addEventListener("click", (e) => {
       const t = e.target.closest(".ch-tile");
-      t && !_ch.joining && ((_ch.game = t.dataset.g), _chSave(), _chPaint());
+      t &&
+        !t.disabled &&
+        "true" !== t.getAttribute("aria-disabled") &&
+        !_ch.joining &&
+        ((_ch.game = t.dataset.g), _chSave(), _chPaint());
     }),
     _chEl("chPin").addEventListener("input", function () {
       const e = this.value.replace(/\D/g, "");
