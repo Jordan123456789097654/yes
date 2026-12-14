@@ -1,6 +1,8 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { WebSocketServer } = require("ws");
+const { MAX_BOTS, CheatsSession } = require("./cheats-worker");
 
 const PORT = Number(process.env.PORT) || 8080;
 const ROOT_DIR = __dirname;
@@ -127,7 +129,36 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
+const cheatsWss = new WebSocketServer({ noServer: true });
+cheatsWss.on("connection", (ws) => {
+  const session = new CheatsSession(ws);
+  ws.send(
+    JSON.stringify({
+      event: "hello",
+      caps: { maxAmount: { kahoot: MAX_BOTS, blooket: MAX_BOTS } },
+    }),
+  );
+  ws.on("message", (raw) => {
+    let msg;
+    try {
+      msg = JSON.parse(raw.toString());
+    } catch {
+      return;
+    }
+    if (msg && typeof msg === "object") {
+      session.handle(msg);
+    }
+  });
+  ws.on("close", () => session.destroy());
+});
+
 server.on("upgrade", (req, socket, head) => {
+  if (req.url && req.url.split("?")[0] === "/cheats") {
+    cheatsWss.handleUpgrade(req, socket, head, (ws) => {
+      cheatsWss.emit("connection", ws, req);
+    });
+    return;
+  }
   if (wispServer) {
     wispServer.routeRequest(req, socket, head);
   } else {

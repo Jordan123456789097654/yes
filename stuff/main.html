@@ -4961,6 +4961,95 @@
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
       }
+
+      /* === MathLab Cheats & Workspace Tools === */
+      .ch-tools-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .ch-tool-card {
+        background: rgba(13, 17, 23, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .ch-tool-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .ch-tool-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #f0f6fc;
+      }
+
+      .ch-tool-badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(34, 211, 238, 0.12);
+        color: #22d3ee;
+        border: 1px solid rgba(34, 211, 238, 0.25);
+      }
+
+      .ch-tool-desc {
+        font-size: 12.5px;
+        color: #8b949e;
+        line-height: 1.45;
+      }
+
+      .ch-tool-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .ch-tool-btn {
+        padding: 7px 11px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #161b22;
+        color: #e6edf3;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+
+      .ch-tool-btn:hover {
+        border-color: rgba(34, 211, 238, 0.5);
+        background: rgba(34, 211, 238, 0.1);
+        color: #22d3ee;
+      }
+
+      .ch-tool-btn.primary {
+        background: linear-gradient(135deg, #06b6d4, #10b981);
+        color: #041014;
+        border-color: transparent;
+        font-weight: 700;
+      }
+
+      .ch-tool-btn.primary:hover {
+        filter: brightness(1.08);
+        color: #041014;
+      }
+
+      .ch-tool-status {
+        font-size: 12px;
+        color: #10b981;
+        min-height: 16px;
+      }
     </style>
   </head>
 
@@ -6224,21 +6313,19 @@
             <i class="ch-nav-live" id="chNavLive" hidden></i>
           </button>
           <button
-            class="ch-nav locked"
+            class="ch-nav"
             type="button"
-            id="chNavLocked"
-            aria-disabled="true"
+            id="chNavTools"
           >
             <span class="ch-nav-ic"
               ><svg viewBox="0 0 24 24">
-                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg
             ></span>
-            <span class="ch-nav-name">Locked</span>
-            <span class="ch-nav-tag">Soon</span>
+            <span class="ch-nav-name">Tools</span>
+            <span class="ch-nav-tag" style="color: #22d3ee; border-color: rgba(34, 211, 238, 0.3)">Ready</span>
           </button>
           <p class="ch-rail-note">
-            More tools are on the way. They unlock here when they are ready.
+            Switch between Botting and instant client-side Workspace Tools.
           </p>
         </nav>
         <div class="ch-scroll" id="chScroll">
@@ -6366,11 +6453,11 @@
                       id="chAmount"
                       type="range"
                       min="1"
-                      max="10"
+                      max="25"
                       step="1"
                       value="10"
                     />
-                    <span id="chAmtMax">10</span>
+                    <span id="chAmtMax">25</span>
                   </div>
                   <div class="ch-quick" id="chQuick">
                     <button type="button" data-n="5">5</button>
@@ -6659,10 +6746,226 @@
                 </aside>
               </div>
             </section>
+            <section class="ch-view" id="chTools" hidden>
+              <div class="ch-intro">
+                <h2 class="ch-title">Workspace Tools</h2>
+                <p class="ch-lead">
+                  Instant client-side utilities: tab cloaking, about:blank launcher, active-tab power-ups, and encoders.
+                </p>
+              </div>
+              <div class="ch-tools-grid">
+                <div class="ch-tool-card">
+                  <div class="ch-tool-head">
+                    <span class="ch-tool-title">Tab Cloaker</span>
+                    <span class="ch-tool-badge">Instant</span>
+                  </div>
+                  <p class="ch-tool-desc">
+                    Disguise this tab's title and icon immediately.
+                  </p>
+                  <div class="ch-tool-pills">
+                    <button type="button" class="ch-tool-btn" data-cloak="docs">Google Docs</button>
+                    <button type="button" class="ch-tool-btn" data-cloak="classroom">Classroom</button>
+                    <button type="button" class="ch-tool-btn" data-cloak="desmos">Desmos</button>
+                    <button type="button" class="ch-tool-btn" data-cloak="canvas">Canvas</button>
+                    <button type="button" class="ch-tool-btn" data-cloak="reset">Reset</button>
+                  </div>
+                  <div class="ch-tool-status" id="chCloakStatus"></div>
+                </div>
+
+                <div class="ch-tool-card">
+                  <div class="ch-tool-head">
+                    <span class="ch-tool-title">about:blank Launcher</span>
+                    <span class="ch-tool-badge">Stealth</span>
+                  </div>
+                  <p class="ch-tool-desc">
+                    Open MathLab or any URL inside a clean about:blank popup window.
+                  </p>
+                  <input
+                    class="ch-input"
+                    id="chBlankUrl"
+                    type="text"
+                    placeholder="Leave empty for MathLab, or enter https://..."
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <div class="ch-tool-pills">
+                    <button type="button" class="ch-tool-btn primary" id="chLaunchBlank">Launch in about:blank</button>
+                  </div>
+                  <div class="ch-tool-status" id="chBlankStatus"></div>
+                </div>
+
+                <div class="ch-tool-card">
+                  <div class="ch-tool-head">
+                    <span class="ch-tool-title">Active Tab Power-Ups</span>
+                    <span class="ch-tool-badge">Live</span>
+                  </div>
+                  <p class="ch-tool-desc">
+                    Apply directly to your last open proxied web tab, or copy as a bookmarklet.
+                  </p>
+                  <div class="ch-tool-pills">
+                    <button type="button" class="ch-tool-btn" data-pu="edit">Toggle Page Editor</button>
+                    <button type="button" class="ch-tool-btn" data-pu="unlock">Unlock Copy / Right-Click</button>
+                    <button type="button" class="ch-tool-btn" data-pu="speed">2x Video Speed</button>
+                    <button type="button" class="ch-tool-btn" data-pu="invert">Invert Colors</button>
+                  </div>
+                  <div class="ch-tool-status" id="chPuStatus"></div>
+                </div>
+
+                <div class="ch-tool-card">
+                  <div class="ch-tool-head">
+                    <span class="ch-tool-title">URL &amp; Base64 Codec</span>
+                    <span class="ch-tool-badge">Utility</span>
+                  </div>
+                  <input
+                    class="ch-input"
+                    id="chCodecIn"
+                    type="text"
+                    placeholder="Paste text or URL..."
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <div class="ch-tool-pills">
+                    <button type="button" class="ch-tool-btn" data-codec="b64e">Base64 Encode</button>
+                    <button type="button" class="ch-tool-btn" data-codec="b64d">Base64 Decode</button>
+                    <button type="button" class="ch-tool-btn" data-codec="urle">URL Encode</button>
+                    <button type="button" class="ch-tool-btn" data-codec="urld">URL Decode</button>
+                  </div>
+                  <input
+                    class="ch-input"
+                    id="chCodecOut"
+                    type="text"
+                    readonly
+                    placeholder="Output..."
+                  />
+                </div>
+              </div>
+            </section>
           </div>
         </div>
       </div>
       <div class="ch-toast" id="chToast" hidden></div>
+      <script>
+        (() => {
+          const navBot = document.getElementById("chNavBot");
+          const navTools = document.getElementById("chNavTools");
+          const pickEl = document.getElementById("chPick");
+          const fleetEl = document.getElementById("chFleet");
+          const toolsEl = document.getElementById("chTools");
+          if (!navBot || !navTools || !toolsEl) return;
+
+          const showSection = (which) => {
+            const isTools = which === "tools";
+            navBot.classList.toggle("on", !isTools);
+            navTools.classList.toggle("on", isTools);
+            toolsEl.hidden = !isTools;
+            if (isTools) {
+              if (pickEl) pickEl.hidden = true;
+              if (fleetEl) fleetEl.hidden = true;
+            } else {
+              if (pickEl) pickEl.hidden = false;
+            }
+          };
+
+          navBot.addEventListener("click", () => showSection("bot"));
+          navTools.addEventListener("click", () => showSection("tools"));
+
+          const CLOAKS = {
+            docs: { title: "Untitled document - Google Docs", icon: "https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico" },
+            classroom: { title: "Home - Classroom", icon: "https://ssl.gstatic.com/classroom/favicon.png" },
+            desmos: { title: "Desmos | Graphing Calculator", icon: "https://www.desmos.com/assets/img/apps/graphing/favicon.ico" },
+            canvas: { title: "Dashboard", icon: "https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico" },
+            reset: { title: "New Tab", icon: "" },
+          };
+
+          document.querySelectorAll("[data-cloak]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const c = CLOAKS[btn.dataset.cloak];
+              if (!c) return;
+              document.title = c.title;
+              let link = document.querySelector('link[rel~="icon"]');
+              if (!link) {
+                link = document.createElement("link");
+                link.rel = "icon";
+                document.head.appendChild(link);
+              }
+              link.href = c.icon || "data:,";
+              const st = document.getElementById("chCloakStatus");
+              if (st) st.textContent = `Applied "${c.title}"`;
+            });
+          });
+
+          const launchBtn = document.getElementById("chLaunchBlank");
+          if (launchBtn) {
+            launchBtn.addEventListener("click", () => {
+              const raw = (document.getElementById("chBlankUrl")?.value || "").trim();
+              const target = raw || location.origin;
+              const win = window.open("about:blank", "_blank");
+              const st = document.getElementById("chBlankStatus");
+              if (!win) {
+                if (st) st.textContent = "Popup blocked — allow popups for this site.";
+                return;
+              }
+              win.document.open();
+              win.document.write(
+                `<!doctype html><html><head><title>Google Docs</title><style>html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:0;overflow:hidden;background:#090c10}</style></head><body><iframe src="${target.replace(/"/g, "&quot;")}" allowfullscreen></iframe></body></html>`
+              );
+              win.document.close();
+              if (st) st.textContent = "Opened in about:blank window.";
+            });
+          }
+
+          document.querySelectorAll("[data-pu]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const st = document.getElementById("chPuStatus");
+              const frames = [...document.querySelectorAll("#tabViews iframe")].filter(
+                (f) => f.src && f.src !== "about:blank"
+              );
+              const frame = frames[frames.length - 1];
+              if (!frame || !frame.contentDocument) {
+                if (st) st.textContent = "Open a website in a tab first, then run a power-up.";
+                return;
+              }
+              const doc = frame.contentDocument;
+              const mode = btn.dataset.pu;
+              if (mode === "edit") {
+                doc.designMode = doc.designMode === "on" ? "off" : "on";
+                if (st) st.textContent = `Page editor: ${doc.designMode}`;
+              } else if (mode === "unlock") {
+                ["contextmenu", "copy", "cut", "selectstart"].forEach((ev) =>
+                  doc.addEventListener(ev, (e) => e.stopPropagation(), true)
+                );
+                if (doc.body) doc.body.style.userSelect = "text";
+                if (st) st.textContent = "Right-click & text selection unlocked.";
+              } else if (mode === "speed") {
+                const vids = doc.querySelectorAll("video, audio");
+                vids.forEach((v) => (v.playbackRate = v.playbackRate === 2 ? 1 : 2));
+                if (st) st.textContent = vids.length ? `Updated ${vids.length} media element(s).` : "No media elements found in active tab.";
+              } else if (mode === "invert") {
+                const html = doc.documentElement;
+                html.style.filter = html.style.filter ? "" : "invert(1) hue-rotate(180deg)";
+                if (st) st.textContent = html.style.filter ? "Invert filter enabled." : "Invert filter disabled.";
+              }
+            });
+          });
+
+          const codecIn = document.getElementById("chCodecIn");
+          const codecOut = document.getElementById("chCodecOut");
+          document.querySelectorAll("[data-codec]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const val = codecIn?.value || "";
+              try {
+                const m = btn.dataset.codec;
+                if (m === "b64e") codecOut.value = btoa(unescape(encodeURIComponent(val)));
+                else if (m === "b64d") codecOut.value = decodeURIComponent(escape(atob(val)));
+                else if (m === "urle") codecOut.value = encodeURIComponent(val);
+                else if (m === "urld") codecOut.value = decodeURIComponent(val);
+              } catch (err) {
+                codecOut.value = "Invalid input: " + err.message;
+              }
+            });
+          });
+        })();
+      </script>
     </div>
 
     <div class="movies-screen" id="moviesScreen">
