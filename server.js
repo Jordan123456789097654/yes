@@ -63,6 +63,11 @@ const server = http.createServer(async (req, res) => {
   const reqUrl = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   let reqPath = decodeURIComponent(reqUrl.pathname);
 
+  if (reqPath === "/health") {
+    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    return res.end(JSON.stringify({ ok: true, service: "mathlab", wisp: !!wispServer }));
+  }
+
   if (reqPath === "/img") {
     try {
       const encoded = reqUrl.search.slice(1);
