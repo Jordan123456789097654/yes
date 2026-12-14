@@ -1,0 +1,12 @@
+{
+  "name": "opium-unified",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unified, unobfuscated Opium repository with built-in Node.js server",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
