@@ -351,7 +351,25 @@ class CheatsSession {
           return fail(err.message || "Could not reach Gimkit.");
         }
       }
-      return fail("Blooket live bot joining requires browser Turnstile verification. Kahoot (up to 25 bots) and Workspace Tools are ready.");
+      try {
+        const r = await fetch(`https://fb.blooket.com/c/firebase/id?id=${encodeURIComponent(pin)}`, {
+          headers: { "User-Agent": "Mozilla/5.0 MathLab/1.0", Origin: "https://play.blooket.com" },
+          signal: AbortSignal.timeout(6000),
+        });
+        if (r.status === 404) {
+          return fail(`Blooket game ${pin} not found or Blooket's legacy join API is unavailable (HTTP 404).`);
+        }
+        if (r.status === 403) {
+          return fail("Blooket blocked the request (HTTP 403 — browser verification required on play.blooket.com).");
+        }
+        const d = await r.json().catch(() => ({}));
+        if (!d || !d.success) {
+          return fail(d?.msg || `Blooket game ${pin} could not be joined (HTTP ${r.status}).`);
+        }
+        return fail("Blooket session found, but live Firebase bot joining requires browser authentication on play.blooket.com.");
+      } catch (err) {
+        return fail(err.message || "Could not reach Blooket.");
+      }
     }
 
     const fleet = this.fleets.get(msg.fleetId);
